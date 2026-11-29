@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8EAE1">
+<title>Luna: личный астролог</title>
+<meta name="description" content="Натальная карта и первый вопрос в подарок. По методике астролога Елены, 15 лет практики.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Luna: личный астролог">
+<meta property="og:description" content="Карта и первый вопрос в подарок">
+<meta property="og:url" content="https://luna-astrolog.online/v2/">
+<meta property="og:image" content="https://luna-astrolog.online/v2/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23F4E5DB'/%3E%3Cpath fill='%23B8714F' d='M19.5 6.5a10 10 0 1 0 6 16.6 8.6 8.6 0 0 1-6-16.6Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/serif-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Переходник 2.0. Метка по умолчанию до track.js: на /v2/ track.js иначе взял бы «v2» из пути. */
+(function () {
+  try {
+    var P = new URLSearchParams(location.search);
+    if (!P.get('start')) { P.set('start', 'lp_v2'); history.replaceState(null, '', location.pathname + '?' + P.toString() + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<script src="/track.js"></script>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/serif-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/serif-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --wall:#F8EAE1; --bg:#F4E5DB; --bg-2:#ECD8CB; --card:#FFFAF6; --line:#E6CFC1;
+  --ink:#2B201B; --ink-2:#6A5144; --muted:#8C7366; --badge:#9C664C; --plate:#FFFBF8; --tg-2:#1D95D4;
+  --night:#3A231C; --night-2:#4A2E24; --night-ink:#F8EAE1; --night-muted:#DCC2B0;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-2);color:var(--ink);font:400 16px/1.5 var(--sans)}
+img{max-width:100%;display:block;height:auto}
+.page{max-width:440px;margin:0 auto;background:var(--bg);overflow:hidden}
+.in{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:linear-gradient(180deg,var(--wall) 0%,var(--bg) 55%,var(--bg-2) 100%);padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:7px;color:var(--ink-2);font:500 14px/1 var(--sans)}
+.brand svg{width:16px;height:16px;flex:none;color:#B8714F}
+.brand b{font:500 19px/1 var(--serif);color:var(--ink);letter-spacing:.01em}
+h1{font:500 39px/1.05 var(--serif);letter-spacing:-.012em;margin:18px 0 14px}
+h1.long{font-size:34px}
+.badge{display:inline-flex;background:var(--badge);color:#fff;font:500 15px/1.1 var(--sans);padding:10px 16px;border-radius:999px;margin:0}
+.elena{position:relative;margin:16px 0 0;border-radius:26px;overflow:hidden;aspect-ratio:532/430;background:#E9D2C4}
+.elena img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.plate{position:absolute;left:12px;bottom:12px;background:var(--plate);border-radius:16px;padding:10px 14px 11px;box-shadow:0 8px 22px rgba(70,35,20,.14)}
+.plate b{display:block;font:600 16px/1.25 var(--sans)}
+.plate span{display:block;font:400 14px/1.3 var(--sans);color:var(--ink-2)}
+.cta{margin-top:16px}
+.tg-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 20px;border-radius:16px;background:linear-gradient(180deg,#38B5F2,var(--tg-2));color:#fff;font:600 18px/1.1 var(--sans);text-decoration:none;box-shadow:0 10px 22px rgba(29,149,212,.28);width:100%;-webkit-tap-highlight-color:transparent}
+.tg-btn:active{transform:scale(.985)}
+.tg-btn svg{width:22px;height:22px;flex:none}
+.tg-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.micro{text-align:center;color:var(--ink-2);font:400 14px/1.35 var(--sans);margin:9px 0 0}
+.sec{padding-top:38px;padding-bottom:38px}
+h2{font:500 31px/1.1 var(--serif);letter-spacing:-.01em;margin:0 0 20px}
+h3{font:600 17px/1.3 var(--sans);margin:0}
+p{margin:0}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px}
+.num{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:500 18px/1 var(--serif);color:var(--badge)}
+.steps h3{margin:7px 0 4px}
+.steps p{color:var(--ink-2);font-size:15px;line-height:1.45}
+.tgmini{margin-top:14px;border-radius:20px;overflow:hidden;background:#E7DED3;border:1px solid #D9CDBF;box-shadow:0 10px 24px rgba(70,35,20,.10)}
+.tgmini-top{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#F7F4F0;border-bottom:1px solid #E2D9CF}
+.tgmini-top img{width:34px;height:34px;border-radius:50%}
+.tgmini-top b{display:block;font:600 14px/1.2 var(--sans)}
+.tgmini-top small{display:block;font:400 12px/1.2 var(--sans);color:#8A8A8A}
+.tgmini-body{padding:10px;max-height:300px;overflow:hidden;position:relative}
+.tgmini-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(231,222,211,0),#E7DED3)}
+.tgmini-msg{background:#fff;border-radius:14px;overflow:hidden}
+.tgmini-text{padding:9px 11px 12px;font:400 13.5px/1.42 var(--sans);color:#1d1d1d}
+.tgmini-bottom{padding:9px 10px 11px;background:#F7F4F0;border-top:1px solid #E2D9CF}
+.tgmini-start{display:block;text-align:center;font:600 14px/1 var(--sans);letter-spacing:.06em;color:var(--tg-2);padding:11px 0;border-radius:10px;box-shadow:0 0 0 2px #2AABEE inset;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px #2AABEE inset,0 0 0 0 rgba(42,171,238,0)}50%{box-shadow:0 0 0 2px #2AABEE inset,0 0 0 6px rgba(42,171,238,.18)}}
+.say{background:var(--bg-2)}
+.say-card{background:var(--card);border-radius:24px;padding:22px 20px 20px;border:1px solid var(--line)}
+.say-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.say-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.say-head h2{margin:0;font-size:27px}
+.say-card p{font:500 17px/1.5 var(--serif)}
+.say-card p+p{margin-top:10px}
+.say-card .sign{margin-top:16px;font:500 14px/1.35 var(--sans);color:var(--ink-2)}
+.gcards{display:grid;gap:16px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:10px}
+.gcard img{border-radius:14px;border:1px solid #EEDFD5;width:100%}
+.gcard p{color:var(--ink-2);font-size:15px;line-height:1.45}
+.chips{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font:500 14px/1.1 var(--sans)}
+.chat{background:#EFE3D8;border-radius:16px;padding:12px 10px 0;display:grid;gap:8px;max-height:330px;overflow:hidden;position:relative}
+.chat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(239,227,216,0),#EFE3D8 85%)}
+.me{justify-self:end;background:#DCEFC9;border-radius:14px 14px 4px 14px;padding:8px 11px;font:400 15px/1.35 var(--sans);max-width:85%}
+.luna{justify-self:start;background:#fff;border-radius:14px 14px 14px 4px;padding:10px 12px;font:400 15px/1.45 var(--sans);max-width:94%}
+.luna p+p{margin-top:9px}
+.gcard p.note{font-size:13px;color:var(--muted)}
+.faq{background:var(--bg-2)}
+details{border-top:1px solid var(--line);padding:2px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:15px 0;font:500 17px/1.35 var(--sans)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--badge);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 16px;color:var(--ink-2);font-size:15.5px;line-height:1.5}
+.final{background:radial-gradient(120% 80% at 50% 0%,var(--night-2),var(--night));color:var(--night-ink);text-align:center}
+.final svg.moon{width:34px;height:34px;margin:0 auto 12px;display:block;color:#E0A77F}
+.final h2{margin-bottom:10px}
+.final p.lead{color:var(--night-muted);font-size:16px;margin-bottom:20px}
+.final .micro{color:var(--night-muted)}
+footer{background:var(--night);color:var(--night-muted);font:400 13px/1.4 var(--sans);text-align:center;padding-top:6px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(244,229,219,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(115%);transition:transform .25s ease}
+.sticky.on{transform:none}
+.sticky .tg-btn{max-width:408px;margin:0 auto;min-height:52px}
+.sheet-wrap{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(43,32,27,.45)}
+.sheet{position:relative;width:100%;max-width:440px;background:var(--card);border-radius:24px 24px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font:500 25px/1.15 var(--serif);margin-bottom:14px;padding-right:40px}
+.sheet ol{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:14px;counter-reset:k}
+.sheet li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.45;counter-increment:k}
+.sheet li::before{content:counter(k);width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:600 14px/1 var(--sans);color:var(--badge)}
+.dots{display:inline-flex;vertical-align:-3px;gap:3px;background:var(--bg);border-radius:8px;padding:6px 7px}
+.dots i{width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.handle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;background:var(--bg);border-radius:12px;padding:8px 8px 8px 12px}
+.handle code{font:600 15px/1 var(--sans)}
+.copy{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;font:500 14px/1 var(--sans);color:var(--ink);cursor:pointer}
+.x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);font:400 22px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tgmini-start{animation:none}.sticky{transition:none}.tg-btn:active{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 4.1 2.9 11.3c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.6.2 1.8-.9l3.2-15.1c.3-1.3-.5-1.9-1.4-1.5ZM8.4 14l9.9-6.2c.5-.3.9-.1.5.2l-8.4 7.6-.3 3.6L8.4 14Z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 2.6a9.6 9.6 0 1 0 6 15.9 8.2 8.2 0 0 1-6-15.9Z"/></symbol>
+</svg>
+<main class="page">
+
+  <section class="hero in" aria-labelledby="h1">
+    <div class="brand"><svg><use href="#moon"/></svg><b>Luna</b><span>· личный астролог</span></div>
+    <h1 id="h1">Узнай себя<br>и тех, кто рядом</h1>
+    <p class="badge">Карта и первый вопрос в подарок</p>
+    <figure class="elena">
+      <img src="img/elena-hero.jpg" width="532" height="532" alt="Елена, автор методики Луны" fetchpriority="high">
+      <figcaption class="plate"><b>Елена, автор методики</b><span>15 лет практики</span></figcaption>
+    </figure>
+    <div class="cta" id="cta-main">
+      <a class="tg-btn go" href="https://t.me/AstroLunaai_bot?start=lp_v2"><svg aria-hidden="true"><use href="#tg"/></svg>Открыть в Telegram</a>
+      <p class="micro">Бесплатно, без банковской карты</p>
+    </div>
+  </section>
+
+  <section class="sec steps in" aria-labelledby="steps-h">
+    <h2 id="steps-h">Что будет дальше</h2>
+    <ol>
+      <li><span class="num">1</span><div>
+        <h3>Откроется Telegram</h3>
+        <p>Там тебя встретит Елена. Нажми кнопку внизу экрана, и Луна сразу начнёт.</p>
+        <div class="tgmini" aria-hidden="true">
+          <div class="tgmini-top"><img src="img/luna-ava.jpg" width="96" height="96" alt=""><div><b>Luna: личный астролог 🌙</b><small>бот</small></div></div>
+          <div class="tgmini-body"><div class="tgmini-msg"><img src="img/tg-picture.jpg" width="800" height="450" alt="" loading="lazy">
+            <div class="tgmini-text"><b>Что умеет этот бот?</b><br>Привет! Меня зовут Елена 🌙<br><br>Я научила Луну всему, что знаю сама. Теперь она отвечает по моей методике в любое время, даже ночью.</div></div></div>
+          <div class="tgmini-bottom"><span class="tgmini-start" id="start-label">НАЧАТЬ</span></div>
+        </div>
+      </div></li>
+      <li><span class="num">2</span><div>
+        <h3>Напиши дату и город рождения</h3>
+        <p>Время тоже пригодится, но можно и без него.</p>
+      </div></li>
+      <li><span class="num">3</span><div>
+        <h3>Карта и разбор через минуту</h3>
+        <p>Луна построит натальную карту и расскажет, что в ней про любовь, работу и деньги.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="sec say in" aria-labelledby="say-h">
+    <div class="say-card">
+      <div class="say-head"><img src="img/elena-face.jpg" width="160" height="160" alt="" loading="lazy"><h2 id="say-h">Привет! Меня зовут Елена</h2></div>
+      <p>Я научила Луну всему, что знаю сама. Теперь она отвечает по моей методике в любое время, даже ночью.</p>
+      <p>Луна помогает сделать так, чтобы в любви, на работе и с деньгами всё складывалось.</p>
+      <p class="sign">Елена, автор методики, 15 лет практики</p>
+    </div>
+  </section>
+
+  <section class="sec gift in" aria-labelledby="gift-h">
+    <h2 id="gift-h">Что будет в подарке</h2>
+    <div class="gcards" id="gcards">
+      <article class="gcard" id="g-chart">
+        <img src="img/chart.jpg" width="720" height="720" alt="Натальная карта Анны" loading="lazy">
+        <h3>Натальная карта</h3>
+        <p>Небо в день твоего рождения. По краям созвездия, где тогда стояли Луна и Солнце.</p>
+      </article>
+      <article class="gcard" id="g-read">
+        <h3>Разбор карты</h3>
+        <p>Восемь глав про тебя, без сложных терминов.</p>
+        <ul class="chips">
+          <li>🌙 Главное о тебе</li><li>⚖️ Твоя сила и твоя тень</li><li>🫶 Что тебе нужно внутри</li><li>💞 В любви</li>
+          <li>💼 Дело и деньги</li><li>🧭 Главный урок</li><li>⏳ Твоё время сейчас</li><li>🎯 Итог по твоей карте</li>
+        </ul>
+      </article>
+      <article class="gcard" id="g-answer">
+        <h3>Ответ на твой первый вопрос</h3>
+        <div class="chat">
+          <div class="me">Какая я на самом деле?</div>
+          <div class="luna">
+            <p>🏠 Аня, ты похожа на тёплый дом с крепкой дверью. Внутри много нежности, замыслов и живого огня, но вход получают только те, кто умеет обращаться бережно.</p>
+            <p>💪 <b>Твоя сила</b></p>
+            <p>🌙 Луна у тебя в знаке своей силы. Ты тонко чувствуешь настроение комнаты и быстро понимаешь, кому сейчас тяжело. При этом умеешь создавать вокруг себя уют, где люди расслабляются и начинают говорить честнее.</p>
+          </div>
+        </div>
+        <p class="note">Текст настоящий, только Аня вымышленная.</p>
+      </article>
+      <article class="gcard" id="g-pair">
+        <img src="img/pair.jpg" width="720" height="540" alt="Карточка пары Анны и Сергея" loading="lazy">
+        <h3>Совместимость</h3>
+        <p>Добавь любимого человека, подругу или маму. Луна сверит ваши карты и покажет счёт пары.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec faq in" aria-labelledby="faq-h">
+    <h2 id="faq-h">Частые вопросы</h2>
+    <details><summary>Это правда бесплатно?</summary><p>Да. Карта, разбор и ответ на первый вопрос бесплатно. Захочешь спрашивать дальше, выберешь тариф в чате, и без твоего согласия ничего не спишется.</p></details>
+    <details><summary>Мне ответит живой астролог?</summary><p>Нет, это Луна, ИИ-астролог. Она работает по методике Елены и пишет сразу, даже ночью.</p></details>
+    <details><summary>Я не знаю время рождения</summary><p>Ничего страшного. Луна построит карту по дате и городу, а время добавишь потом, если узнаешь. Подойдёт и примерное: «утром» или «в 7 вечера».</p></details>
+    <details><summary>Что с моими данными?</summary><p>Дата, время и город нужны, чтобы построить твою карту. Перед началом Луна попросит согласие, а удалить всё можно в любой момент в боте.</p></details>
+    <details><summary>О чём можно спросить?</summary><p>О любви и совместимости, о деньгах и работе, о переезде и трудном выборе. Например: «Что меня ждёт этой зимой?»</p></details>
+  </section>
+
+  <section class="sec final in" aria-labelledby="final-h" id="final">
+    <svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
+    <h2 id="final-h">Твой первый вопрос в подарок</h2>
+    <p class="lead">Спроси о том, что волнует сейчас. Луна ответит по твоей карте.</p>
+    <a class="tg-btn go" href="https://t.me/AstroLunaai_bot?start=lp_v2"><svg aria-hidden="true"><use href="#tg"/></svg>Открыть в Telegram</a>
+    <p class="micro">Бесплатно, без банковской карты</p>
+  </section>
+  <footer class="in">Luna: личный астролог в Telegram · 18+</footer>
+</main>
+
+<div class="sticky" id="sticky"><a class="tg-btn go" href="https://t.me/AstroLunaai_bot?start=lp_v2"><svg aria-hidden="true"><use href="#tg"/></svg>Открыть в Telegram</a></div>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h">
+    <button class="x" type="button" data-close aria-label="Закрыть">×</button>
+    <h3 id="sheet-h">Telegram не открылся?</h3>
+    <ol>
+      <li><div>Нажми <span class="dots" aria-label="три точки"><i></i><i></i><i></i></span> вверху экрана и перейди в браузер. Оттуда кнопка сработает.</div></li>
+      <li><div>Или найди Луну в поиске Telegram<div class="handle"><code id="handle">@AstroLunaai_bot</code><button class="copy" id="copy" type="button">Скопировать</button></div></div></li>
+    </ol>
+    <a class="tg-btn" id="retry" href="https://t.me/AstroLunaai_bot?start=lp_v2"><svg aria-hidden="true"><use href="#tg"/></svg>Попробовать ещё раз</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BOT = 'AstroLunaai_bot';
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  // Метка с кодом клика: track.js уже дописал «--код» в адрес, если пришли из рекламы Meta
+  function startParam() {
+    var s = '';
+    try { s = new URLSearchParams(location.search).get('start') || ''; } catch (e) {}
+    return /^[A-Za-z0-9_-]{1,64}$/.test(s) ? s : 'lp_v2';
+  }
+  function webLink() { return 'https://t.me/' + BOT + '?start=' + encodeURIComponent(startParam()); }
+  function appLink() {
+    var s = encodeURIComponent(startParam());
+    if (isAndroid) return 'intent://resolve?domain=' + BOT + '&start=' + s + '#Intent;scheme=tg;S.browser_fallback_url=' + encodeURIComponent(webLink()) + ';end';
+    return 'tg://resolve?domain=' + BOT + '&start=' + s;
+  }
+  function setLinks() {
+    var w = webLink();
+    Array.prototype.forEach.call(document.querySelectorAll('a.go, #retry'), function (a) { a.href = w; });
+  }
+  setLinks();
+
+  // Заголовок под рекламу: слово в метке или тема в начале метки
+  var label = startParam().replace(/--[a-z0-9]{10}$/, '').toLowerCase();
+  var h1 = document.getElementById('h1');
+  var heads = { rel: 'Почему в любви повторяется<br>одно и то же', money: 'На чём тебе лучше<br>зарабатывать',
+                path: 'В чём твоя сила<br>и куда двигаться', mood: 'Откуда усталость<br>и на что опереться' };
+  var topic = label.split('_')[0];
+  if (label.indexOf('sovmest') > -1) {
+    h1.innerHTML = 'Совместимость<br>по дате рождения';
+    var g = document.getElementById('gcards');
+    g.insertBefore(document.getElementById('g-pair'), g.firstChild);
+  } else if (label.indexOf('prednazn') > -1) {
+    h1.innerHTML = heads.path;
+  } else if (heads[topic]) {
+    h1.innerHTML = heads[topic];
+    if (topic === 'rel') h1.className = 'long';
+  }
+
+  if (isAndroid) document.getElementById('start-label').textContent = 'ЗАПУСТИТЬ';
+
+  // Подсказка: Telegram не открылся за 2,5 с
+  var sheet = document.getElementById('sheet');
+  var tappedAt = 0, timer = 0;
+  function openSheet() { sheet.hidden = false; }
+  function closeSheet() { sheet.hidden = true; }
+  function left() { tappedAt = 0; clearTimeout(timer); closeSheet(); }
+  if (location.hash === '#sheet') openSheet();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (el) { el.addEventListener('click', closeSheet); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') left(); });
+  window.addEventListener('pagehide', left);
+  window.addEventListener('blur', function () { if (tappedAt) { tappedAt = 0; clearTimeout(timer); } });
+
+  // Кнопка: на телефоне сразу в приложение Telegram, на компьютере обычная ссылка t.me.
+  // track.js ловит нажатие сам (ссылка t.me в href), поэтому здесь только переход.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.go');
+    if (!a) return;
+    setLinks();
+    if (!isAndroid && !isIOS) return;
+    e.preventDefault();
+    tappedAt = Date.now();
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (tappedAt && document.visibilityState === 'visible') openSheet();
+    }, 2500);
+    location.href = appLink();
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this;
+    function sel() { var r = document.createRange(); r.selectNodeContents(document.getElementById('handle')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    try { navigator.clipboard.writeText('@' + BOT).then(function () { b.textContent = 'Скопировано'; }, sel); } catch (err) { sel(); }
+  });
+
+  // Липкая кнопка: когда главная ушла вверх, и до финального блока
+  var sticky = document.getElementById('sticky');
+  var heroOut = false, finalIn = false;
+  function upd() { sticky.classList.toggle('on', heroOut && !finalIn); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { heroOut = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; upd(); }).observe(document.getElementById('cta-main'));
+    new IntersectionObserver(function (en) { finalIn = en[0].isIntersecting; upd(); }).observe(document.getElementById('final'));
+  }
+})();
+</script>
+</body>
+</html>
