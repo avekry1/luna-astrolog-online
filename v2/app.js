@@ -23,7 +23,7 @@ const gift=card.querySelector('.cta-gift'),giftStill=gift.getAttribute('src'),gi
 function syncGift(){gift.classList.toggle('gift-live',giftOn&&heroLive&&!document.hidden&&!reduceMotion.matches);}
 setTimeout(()=>{giftOn=true;syncGift();},1400);
 function render(){
- const content=TOPICS[topic];root.dataset.topic=topic;
+ const content=Object.assign({},TOPICS[topic],(window.__T||{})[topic]);root.dataset.topic=topic;
  document.getElementById('headline-main').textContent=content.main;
  document.getElementById('headline-accent').textContent=content.accent;
  // Every messenger link carries the current code; the HTML already holds working links with lp_site.
