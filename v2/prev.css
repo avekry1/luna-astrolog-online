@@ -64,3 +64,8 @@
 .ghost-btn svg{width:18px;height:18px}
 .ghost-btn:active{background:#FFCEAD29}
 .sign-row{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+
+/* 30.11: в «Так отвечает Луна» отрывок виден целиком, без обрезки и затемнения */
+.talk{padding-bottom:12px}
+.talk .a{max-height:none}
+.talk .a::after{content:none}
