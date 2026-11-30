@@ -21,7 +21,9 @@ window.__lunaPathLabel = function () {
     var m = /^(.*)--([a-z0-9]{10})$/.exec(start);
     if (m) start = m[1];
     if (!start) start = window.__lunaPathLabel ? window.__lunaPathLabel() : '';
-    if (!/^[A-Za-z0-9_-]{1,52}$/.test(start)) start = 'lp_site';
+    // D-253: в метке лишнее после себя (агентство 30.11: ?start=luna_010_sovmestimost/luna_007_sovmestimost):
+    // берём первую годную часть, иначе человек ушёл бы в бота с lp_site, без сценария своей рекламы
+    if (!/^[A-Za-z0-9_-]{1,52}$/.test(start)) start = (/^[A-Za-z0-9_-]{1,52}(?![A-Za-z0-9_-])/.exec(start) || ['lp_site'])[0];
     var key = 'luna_click', code = m ? m[2] : '';
     if (!code) {
       try { var saved = JSON.parse(sessionStorage.getItem(key) || 'null'); if (saved && saved.f === fbclid) code = saved.c; } catch (e) {}
