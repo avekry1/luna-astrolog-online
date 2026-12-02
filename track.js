@@ -5,10 +5,11 @@
    так ставит ссылки агентство (start.luna-astrolog.ru/luna_008_sovmestimost, D-197a). Страницы берут start из адреса,
    поэтому код уходит в Telegram сам. Прокладка не ответила: человек всё равно попадает в бота, просто без данных клика. */
 window.__lunaPathLabel = function () {
-  // «/luna_008_sovmestimost» → «luna_008_sovmestimost»; корень, index, 404, go и чужие символы → ''
+  // «/luna_008_sovmestimost» → «luna_008_sovmestimost»; корень, index, 404, go и чужие символы → ''.
+  // D-255: в пути может быть второй кусок (агентство 02.12: /luna_013_sovmestimost/004_rasstavanie): метка = первый
   var seg = '';
   try { seg = decodeURIComponent(location.pathname); } catch (e) { return ''; }
-  seg = seg.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '');
+  seg = seg.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').split('/')[0];
   return /^[A-Za-z0-9_-]{1,52}$/.test(seg) && !/^(index|404|go)$/.test(seg) ? seg : '';
 };
 (function () {
