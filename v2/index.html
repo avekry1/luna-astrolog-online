@@ -21,6 +21,16 @@
 <script>if(new URLSearchParams(location.search).get('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#F7F5F2'}</script>
 <script>/* /v2/: метка по умолчанию до track.js, иначе он взял бы «v2» из пути */(function(){try{var P=new URLSearchParams(location.search);if(!P.get('start')){P.set('start','lp_v2');history.replaceState(null,'',location.pathname+'?'+P.toString()+location.hash);}}catch(e){}})();</script>
 <script src="/track.js"></script><script>(function(){var H={'2':{main:'Почему в жизни',accent:'всё повторяется?'},'3':{main:'Ты точно знаешь',accent:'свой знак?',sub:'По звёздам он часто другой'}},h='';try{h=new URLSearchParams(location.search).get('h')||(window.__H||'');}catch(e){}if(H[h]){window.__T={general:{main:H[h].main,accent:H[h].accent}};window.__SUB=H[h].sub||'';window.__HV=h;}})();</script>
+<!-- Yandex.Metrika counter 114835081 (02.12: Вебвизор, дата из «Проверь свой знак» скрыта классом ym-hide-content) -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114835081', 'ym');
+ym(114835081, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114835081" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="prev.css">
 <script type="module" src="app.js"></script>
@@ -94,9 +104,9 @@
 <a class="peach-btn" data-platform="telegram" href="https://t.me/AstroLunaai_bot?start=lp_v2" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Задать свой вопрос</a></div>
 <div class="blk sign-blk" id="sign-blk"><h2 class="brief-title">Проверь свой знак</h2>
 <p class="blk-sub">В индийской астрологии зодиак привязан к звёздам, поэтому у большинства людей Солнце там в соседнем знаке.</p>
-<div class="glass sign"><div class="sign-row"><div><label class="sr-only" for="sign-day">День рождения</label><select id="sign-day"><option value="">День</option></select></div>
-<div><label class="sr-only" for="sign-month">Месяц рождения</label><select id="sign-month"><option value="">Месяц</option></select></div></div>
-<div class="sign-out" id="sign-out" hidden><div class="sign-pair"><div class="sign-card"><small>по привычному гороскопу</small><b id="sign-old">Весы</b></div>
+<div class="glass sign"><div class="sign-row"><div><label class="sr-only" for="sign-day">День рождения</label><select id="sign-day" class="ym-hide-content"><option value="">День</option></select></div>
+<div><label class="sr-only" for="sign-month">Месяц рождения</label><select id="sign-month" class="ym-hide-content"><option value="">Месяц</option></select></div></div>
+<div class="sign-out ym-hide-content" id="sign-out" hidden><div class="sign-pair"><div class="sign-card"><small>по привычному гороскопу</small><b id="sign-old">Весы</b></div>
 <div class="sign-card new"><small>в индийской астрологии</small><b id="sign-new">Дева</b></div></div>
 <p class="sign-text" id="sign-line1"></p><p class="sign-text">И это только начало. Карта по дате и городу покажет ещё, где стояла Луна и какой период идёт у тебя сейчас. Время рождения можно не знать.</p>
 <a class="peach-btn" data-platform="telegram" href="https://t.me/AstroLunaai_bot?start=lp_v2" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Узнать всю карту</a></div>
@@ -128,7 +138,7 @@
 </section>
 </div>
 </main>
-<footer class="footer shell"><p class="footer-brand">Luna: личный астролог · 18+</p><p hidden>Персональный ИИ-астролог в Telegram.</p><p hidden>Сервис для тех, кому есть 18.</p></footer>
+<footer class="footer shell"><p class="footer-brand">Luna: личный астролог · 18+</p><p hidden>Персональный ИИ-астролог в Telegram.</p><p hidden>Сервис для тех, кому есть 18.</p><p class="footer-cookie">Сайт сохраняет файлы cookie для Яндекс Метрики. <a href="/cookie/">Подробнее</a></p></footer>
 <div class="sticky-cta" id="sticky" hidden><div class="cta-row sticky-inner" role="group" aria-label="Мессенджеры"><a class="cta-btn" data-platform="telegram" href="https://t.me/AstroLunaai_bot?start=lp_site" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg"/></svg><span class="cta-name">Забрать подарок</span></a></div></div>
 <aside class="telegram-help" id="telegram-help" aria-label="Помощь с открытием Telegram" hidden><button type="button" class="toast-close" id="close-help" aria-label="Закрыть подсказку">×</button><p>Telegram не открылся? Нажми кнопку ещё раз или найди в Telegram <strong>@AstroLunaai_bot</strong></p><button type="button" class="copy-button" id="copy-handle">Скопировать</button><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></aside>
 <noscript><p class="noscript">Telegram откроется по кнопке. Для выбора темы включи JavaScript.</p></noscript>

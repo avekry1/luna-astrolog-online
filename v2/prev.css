@@ -69,3 +69,6 @@
 .talk{padding-bottom:12px}
 .talk .a{max-height:none}
 .talk .a::after{content:none}
+
+/* 02.12: строка про cookie в подвале (вариант Б) */
+.footer-cookie{margin-top:4px}.footer-cookie a{text-decoration:underline;text-underline-offset:3px}
